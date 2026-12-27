@@ -1,0 +1,101 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+.a{position:absolute}
+.shot{position:absolute;inset:0;overflow:hidden;opacity:0}
+.shot img{position:absolute;transform-origin:0 0}
+#vig{inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%)}
+#grain{left:0;top:0;width:1080px;height:1920px;mix-blend-mode:overlay;opacity:.10}
+.t{left:108px;width:864px;text-align:center;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.85),0 0 2px #000}
+.small{font:600 46px 'Inter','Noto Color Emoji';letter-spacing:1px}
+.mass{font:400 170px/0.95 'Anton';letter-spacing:4px;background:linear-gradient(180deg,#fff6d8 0%,#f1c75b 55%,#b8862b 100%);-webkit-background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 18px rgba(0,0,0,.9))}
+.mid{font:400 104px/1 'Anton';letter-spacing:3px}
+.lab{font:800 56px 'Inter';letter-spacing:6px;left:140px;width:800px;background:rgba(10,6,4,.72);border-radius:20px;padding:22px 0;text-shadow:none}
+.dlg{font:600 64px/1.25 'Inter','Noto Color Emoji'}
+.who{font:800 40px 'Inter';letter-spacing:4px;color:#f1c75b}
+#flash{inset:0;background:#fff;opacity:0}
+#end{inset:0;opacity:0;background:radial-gradient(circle at 50% 38%,#4a1219 0%,#1d0609 60%,#0b0203 100%)}
+#endbag{left:150px;top:360px;width:780px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+#brand{left:108px;width:864px;top:1060px;text-align:center;font:700 120px 'Gelasio';letter-spacing:16px;color:#e9c46a}
+#tag{left:108px;width:864px;top:1215px;text-align:center;font:600 34px 'Inter';letter-spacing:12px;color:#f5e6c8}
+#dm{left:200px;width:680px;top:1300px;text-align:center;font:800 54px 'Inter';color:#2a0b10;background:#e9c46a;border-radius:70px;padding:24px 0}
+#small{left:108px;width:864px;top:1445px;text-align:center;font:500 31px 'Poppins';color:#f5e6c8}
+</style></head><body><div id="st">
+<div id="shots"></div>
+<div id="vig" class="a"></div><div class="a" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.25) 28%,rgba(0,0,0,0) 45%)"></div>
+<div id="texts"></div>
+<div id="end" class="a"><img id="endbag" class="a" src="bag.png"><div id="brand" class="a">BOLDURA</div><div id="tag" class="a">CRAFTED TOUGH</div><div id="dm" class="a">DM "HERO" to order</div><div id="small" class="a">Name engraving · Logo embossing · Also on Amazon.in</div></div>
+<img id="grain" class="a" src="grain0.png">
+<div id="flash" class="a"></div>
+</div><script>
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-Math.pow(1-x,3),lerp=(a,b,x)=>a+(b-a)*x;
+const back=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// shots: src, t0, t1, focus start [fx,fy], focus end, zoom start, zoom end, grade
+const B=0.5;
+const SHOTS=[
+ ['model1-black-lifestyle.jpg',0,2.0,[.42,.62],[.42,.6],1.45,1.08,'contrast(1.12) saturate(1.05) brightness(.92)'],
+ ['model4-black-lifestyle.jpg',2.0,3.5,[.6,.45],[.6,.42],1.22,1.34,'contrast(1.12) brightness(.9)'],
+ ['model3-burgundy-lifestyle.jpg',3.5,5.0,[.45,.55],[.45,.5],1.3,1.12,'contrast(1.15) saturate(1.1) brightness(.9)'],
+ ['model1-burgundy-front-white.jpg',5.0,5.5,[.5,.36],[.5,.36],1.55,1.45,'contrast(1.1)'],
+ ['model4-black-front-white.jpg',5.5,6.0,[.62,.62],[.6,.62],1.5,1.4,'contrast(1.1)'],
+ ['model1-burgundy-front-white.jpg',6.0,6.5,[.22,.36],[.24,.36],1.5,1.4,'contrast(1.1)'],
+ ['model4-black-front-white.jpg',6.5,7.0,[.5,.22],[.5,.24],1.45,1.35,'contrast(1.1)'],
+ ['model1-burgundy-front-white.jpg',7.0,8.0,[.5,.62],[.5,.62],1.0,1.06,'contrast(1.1)'],
+ ['model2-brown-lifestyle.jpg',8.0,10.6,[.45,.5],[.45,.5],1.15,1.2,'blur(14px) brightness(.45)'],
+ ['model2-brown-lifestyle.jpg',10.6,13.2,[.45,.62],[.45,.58],1.25,1.08,'contrast(1.12) saturate(1.05) brightness(.92)'],
+];
+// texts: html, class, top, t0, t1, anim
+const TX=[
+ ['Every office has','small',330,0,2.0,'none'],
+ ['ONE HERO.','mass',400,0,2.0,'slam0'],
+ ["He doesn't walk in…",'dlg',380,2.05,3.5,'type'],
+ ['HE ENTERS. 🔥','mid',380,3.5,5.0,'slam'],
+ ['PURE GENUINE LEATHER','lab',330,5.0,5.5,'pop'],
+ ['NAME ENGRAVING','lab',330,5.5,6.0,'pop'],
+ ['LOGO EMBOSSING','lab',330,6.0,6.5,'pop'],
+ ['CUSTOM COLOURS','lab',330,6.5,7.0,'pop'],
+ ['CRAFTED<br>TOUGH.','mass',260,7.0,8.0,'slam'],
+ ['<div class="who">MANAGER</div>"Is that a new bag?"','dlg',700,8.1,10.6,'type'],
+ ['<div class="who">HIM</div>"Bag? It\'s my personality now." 😎','dlg',330,10.6,13.2,'type'],
+];
+const END=13.2,DUR=15.6;
+const sh=document.getElementById('shots'),tx=document.getElementById('texts');
+const S=SHOTS.map(s=>{const d=document.createElement('div');d.className='shot';const im=document.createElement('img');im.src=s[0];im.style.filter=s[7];d.appendChild(im);sh.appendChild(d);return {d,im,s}});
+const T=TX.map(x=>{const d=document.createElement('div');d.className='a t '+x[1];d.style.top=x[2]+'px';tx.appendChild(d);
+ const plain=x[0].replace(/<div class="who">[^<]*<\/div>/,'');const pre=(x[0].match(/<div class="who">[^<]*<\/div>/)||[''])[0];
+ return {d,x,plain:[...plain],pre}});
+const EVENTS=[];
+for(const o of T){if(o.x[5]=='type'){o.plain.forEach((c,i)=>{if(c.trim())EVENTS.push({type:'type',t:o.x[3]+0.15+i/38})})}
+ if(o.x[5]=='slam'||o.x[5]=='slam0')EVENTS.push({type:'impact',t:o.x[3]});if(o.x[5]=='pop')EVENTS.push({type:'hit',t:o.x[3]})}
+EVENTS.push({type:'whoosh',t:1.9},{type:'whoosh',t:7.9},{type:'whoosh',t:END-0.1},{type:'end',t:END+0.1},{type:'riser',t:6.0});
+window.EVENTS=EVENTS;window.DUR=DUR;window.END=END;
+function place(o,t){const s=o.s,W=o.im.naturalWidth,H=o.im.naturalHeight;const p=seg(t,s[1],s[2]);const e=s[3]==s[4]?p:eo(p);
+ const z=lerp(s[5],s[6],s[1]<0.01?eo(seg(t,0,0.9)):e);const sc=Math.max(1080/W,1920/H)*z;
+ const fx=lerp(s[3][0],s[4][0],e),fy=lerp(s[3][1],s[4][1],e);
+ let L=540-fx*W*sc,Tp=960-fy*H*sc;L=Math.min(0,Math.max(1080-W*sc,L));Tp=Math.min(0,Math.max(1920-H*sc,Tp));
+ o.im.style.width=W+'px';o.im.style.height=H+'px';o.im.style.transform=`translate(${L}px,${Tp}px) scale(${sc})`}
+let shakeT=[3.5,7.0,0];
+window.render=function(t){
+ let shake=0;for(const s0 of shakeT){if(t>=s0&&t<s0+0.25)shake+=Math.sin((t-s0)*80)*14*(1-(t-s0)/0.25)}
+ for(const o of S){const on=t>=o.s[1]&&t<o.s[2];o.d.style.opacity=on?1:0;if(on){place(o,t);
+   // whip blur at shot edges for lifestyle transitions
+   let bl=0;if(o.s[1]==2.0&&t<2.12)bl=(1-seg(t,2,2.12))*30;if(o.s[2]==2.0&&t>1.9)bl=seg(t,1.9,2)*30;
+   o.d.style.filter=bl?`blur(${bl}px)`:'';o.d.style.transform=`translate(${shake}px,${shake*0.5}px)`+(bl?` translateX(${(o.s[1]==2.0?1:-1)*bl*6}px)`:'')}}
+ for(const o of T){const [h,c,top,a,b,an]=o.x;const on=t>=a&&t<b;if(!on){o.d.style.opacity=0;continue}
+  o.d.style.opacity=1;let tr='';
+  if(an=='type'){const n=Math.floor((t-a-0.15)*38);o.d.innerHTML=o.pre+(n<=0?'':o.plain.slice(0,n).join(''))+(n<o.plain.length?'<span style="opacity:.8">|</span>':'')}
+  else o.d.innerHTML=h;
+  if(an=='slam'){const p=seg(t,a,a+0.14);tr=`scale(${lerp(2.4,1,eo(p))})`;o.d.style.opacity=cl(p*1.6)}
+  if(an=='slam0'){const p=seg(t,a,a+0.25);tr=`scale(${lerp(1.5,1,eo(p))})`}
+  if(an=='pop'){const p=seg(t,a,a+0.12);tr=`translateY(${lerp(40,0,eo(p))}px)`;o.d.style.opacity=cl(p*2)}
+  o.d.style.transform=tr+` translateX(${shake}px)`}
+ const e=seg(t,END,END+0.15);document.getElementById('end').style.opacity=e;
+ document.getElementById('endbag').style.transform=`translateY(${lerp(60,0,eo(seg(t,END,END+0.5)))}px) scale(${lerp(.85,1,back(seg(t,END,END+0.5)))})`;
+ document.getElementById('brand').style.opacity=seg(t,END+.15,END+.4);document.getElementById('tag').style.opacity=seg(t,END+.3,END+.55);
+ const dp=seg(t,END+.45,END+.7);const dm=document.getElementById('dm');dm.style.opacity=dp;dm.style.transform=`scale(${lerp(.6,1,back(dp))})`;
+ document.getElementById('small').style.opacity=seg(t,END+.65,END+.9);
+ let f=0;for(const ft of [3.5,7.0,END])if(t>=ft&&t<ft+0.12)f=0.75*(1-seg(t,ft,ft+0.12));document.getElementById('flash').style.opacity=f;
+ document.getElementById('grain').src='grain'+(Math.floor(t*30)%6)+'.png';
+};
+</script></body></html>
