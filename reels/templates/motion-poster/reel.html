@@ -1,0 +1,218 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+.pg{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;display:none}
+.a{position:absolute}
+.cream{background:#efebe3}.red{background:#e0241b}.blk{background:#0e0d0c}
+.tag{left:108px;top:200px;font:800 30px 'Inter Display';letter-spacing:6px}
+.tag span{display:block;font:500 22px 'Inter Display';letter-spacing:5px;opacity:.65;margin-top:6px}
+.sm{left:108px;top:300px;width:864px;font:500 66px/1.1 'Inter Display';letter-spacing:-1px}
+.big{left:100px;top:380px;width:900px;font:900 230px/0.92 'Inter Display';letter-spacing:-9px}
+.big2{left:100px;top:385px;width:900px;font:900 158px/0.95 'Inter Display';letter-spacing:-6px}
+.w{display:inline-block;transform-origin:0 80%}
+.circ{border-radius:50%}
+.bag{transform-origin:50% 50%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.bw{filter:grayscale(1) contrast(1.35) brightness(1.08) drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.num{font:900 360px/1 'Inter Display';letter-spacing:-18px;left:0;width:1080px;text-align:center}
+.gold{background:linear-gradient(180deg,#fff2c2 0%,#e8b64e 50%,#a8721f 100%);-webkit-background-clip:text;color:transparent}
+.eng{font:700 84px 'Gelasio';letter-spacing:14px;left:0;width:1080px;text-align:center;filter:drop-shadow(0 -2px 1px rgba(0,0,0,.75)) drop-shadow(0 3px 2px rgba(255,220,150,.3))}
+#flash{left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0}
+</style></head><body><div id="st">
+
+<!-- P1 cream: Christmas is over. -->
+<div class="pg cream" id="p1">
+ <div class="a tag">BOLDURA<span>NEW YEAR EDIT</span></div>
+ <div class="a sm">Christmas is</div>
+ <div class="a big" id="p1big">over.</div>
+ <div class="a circ" id="p1c" style="left:140px;top:820px;width:800px;height:800px;background:#e0241b"></div>
+ <img class="a bag bw" id="p1bag" src="cut/m1-black.png" style="left:150px;top:900px;width:780px">
+</div>
+
+<!-- P2 red: Work isn't. -->
+<div class="pg red" id="p2">
+ <div class="a tag" style="color:#fff">BOLDURA<span>NEW YEAR EDIT</span></div>
+ <div class="a sm" style="color:#fff">Christmas is over.<br>Work</div>
+ <div class="a big" id="p2big" style="color:#fff;top:460px">isn't.</div>
+ <div class="a circ" id="p2c" style="left:170px;top:880px;width:740px;height:740px;background:#0e0d0c"></div>
+ <img class="a bag bw" id="p2bag" src="cut/m3-black.png" style="left:190px;top:960px;width:700px">
+</div>
+
+<!-- P3 cream: Your old bag ends in 2026 -->
+<div class="pg cream" id="p3">
+ <div class="a tag">BOLDURA<span>NEW YEAR EDIT</span></div>
+ <div class="a sm">Your old office bag<br>ends in</div>
+ <div class="a big" id="p3big" style="top:460px">2026.</div>
+ <div class="a circ" id="p3c" style="left:240px;top:900px;width:600px;height:600px;background:#e0241b"></div>
+ <div class="a num" id="p3a" style="top:1090px;color:#0e0d0c">2026</div>
+ <div class="a num" id="p3b" style="top:1090px;color:#0e0d0c">2026</div>
+ <div class="a" id="p3line" style="left:0;top:1260px;width:1080px;height:10px;background:#fff;transform-origin:50% 50%"></div>
+</div>
+
+<!-- P4 black: In 2027, one bag goes in. -->
+<div class="pg blk" id="p4">
+ <div class="a tag" style="color:#efebe3">BOLDURA<span>NEW YEAR EDIT</span></div>
+ <div class="a sm" style="color:#efebe3">In 2027,</div>
+ <div class="a big2" id="p4big" style="color:#efebe3"><span class="w">one</span> <span class="w">bag</span><br><span class="w">goes</span> <span class="w">in.</span></div>
+ <div class="a circ" id="p4c" style="left:240px;top:760px;width:600px;height:600px;background:#e0241b"></div>
+ <img class="a bag" id="p4bag" src="cut/m4-burgundy.png" style="left:250px;top:800px;width:580px">
+ <div class="a num" id="p4n" style="top:1160px;color:#efebe3">2027</div>
+</div>
+
+<!-- P5 red: 4 models. 3 colours. 12 ways to walk in. -->
+<div class="pg red" id="p5">
+ <div class="a tag" style="color:#fff">BOLDURA<span>NEW YEAR EDIT</span></div>
+ <div class="a sm" style="color:#fff">4 models. 3 colours.</div>
+ <div class="a big2" id="p5big" style="color:#fff"><span class="w">12</span> <span class="w">ways</span><br><span class="w">to</span> <span class="w">walk</span> <span class="w">in.</span></div>
+ <div id="fan"></div>
+</div>
+
+<!-- P6 cream: Your name, engraved. -->
+<div class="pg cream" id="p6">
+ <div class="a tag">BOLDURA<span>NEW YEAR EDIT</span></div>
+ <div class="a sm">Your name,</div>
+ <div class="a big" id="p6big" style="font-size:196px;letter-spacing:-8px">engraved.</div>
+ <div class="a circ" id="p6c" style="left:110px;top:760px;width:860px;height:860px;background:#e0241b"></div>
+ <img class="a bag" id="p6bag" src="cut/m1-brown.png" style="left:90px;top:840px;width:900px">
+ <div class="a eng gold" id="p6eng" style="top:1290px">DHANUSH</div>
+ <div class="a" id="p6glint" style="left:0;top:1230px;width:1080px;height:160px;background:linear-gradient(100deg,transparent 40%,rgba(255,250,220,.75) 50%,transparent 60%);mix-blend-mode:screen;opacity:0"></div>
+</div>
+
+<!-- P7 black: While others watch the fireworks. -->
+<div class="pg blk" id="p7">
+ <canvas class="a" id="fw" width="1080" height="1920" style="left:0;top:0"></canvas>
+ <div class="a tag" style="color:#efebe3">BOLDURA<span>NEW YEAR EDIT</span></div>
+ <div class="a sm" style="color:#efebe3">While others watch the</div>
+ <div class="a big gold" id="p7big" style="font-size:196px;letter-spacing:-8px;padding-bottom:20px">fireworks.</div>
+ <div class="a sm" id="p7s2" style="top:720px;color:#efebe3">you walk in ready.</div>
+ <img class="a bag" id="p7bag" src="cut/m2-burgundy.png" style="left:200px;top:960px;width:680px">
+</div>
+
+<!-- P8 cream->red: Start 2027 at full power. MAX -->
+<div class="pg cream" id="p8">
+ <div class="a tag" id="p8tag">BOLDURA<span>NEW YEAR EDIT</span></div>
+ <div class="a sm" id="p8sm">Start 2027 at</div>
+ <div class="a big2" id="p8big"><span class="w">full</span><br><span class="w">power.</span></div>
+ <svg class="a" id="gauge" style="left:140px;top:820px" width="800" height="700" viewBox="0 0 800 700">
+  <path id="gtrack" d="" fill="none" stroke="#d8d2c6" stroke-width="54" stroke-linecap="round"/>
+  <path id="gprog" d="" fill="none" stroke="#e0241b" stroke-width="54" stroke-linecap="round"/>
+  <g id="gticks"></g>
+  <line id="gneedle" x1="400" y1="400" x2="400" y2="130" stroke="#0e0d0c" stroke-width="16" stroke-linecap="round"/>
+  <circle id="ghub" cx="400" cy="400" r="34" fill="#0e0d0c"/>
+  <text id="gval" x="400" y="640" text-anchor="middle" style="font:900 170px 'Inter Display';letter-spacing:-6px" fill="#0e0d0c">0</text>
+ </svg>
+</div>
+
+<!-- P9 black: Happy New Year. -->
+<div class="pg blk" id="p9">
+ <canvas class="a" id="cf" width="1080" height="1920" style="left:0;top:0"></canvas>
+ <div class="a tag" style="color:#efebe3">BOLDURA<span>NEW YEAR EDIT</span></div>
+ <div class="a big" id="p9big" style="top:320px;font-size:176px;letter-spacing:-7px;line-height:.95;padding-bottom:20px"><span class="w gold" style="padding-bottom:18px">Happy</span><br><span class="w gold" style="padding-bottom:18px">New</span> <span class="w gold" style="padding-bottom:18px">Year.</span></div>
+ <img class="a bag" id="p9bag" src="cut/m3-burgundy.png" style="left:190px;top:930px;width:700px">
+</div>
+
+<!-- P10 end card -->
+<div class="pg cream" id="p10">
+ <div class="a circ" id="ec" style="left:200px;top:330px;width:680px;height:680px;background:#e0241b"></div>
+ <img class="a bag" id="ebag" src="cut/m4-black.png" style="left:180px;top:390px;width:720px">
+ <div class="a" id="ebrand" style="left:0;width:1080px;top:1090px;text-align:center;font:700 128px 'Gelasio';letter-spacing:18px;color:#0e0d0c">BOLDURA</div>
+ <div class="a" id="etag" style="left:0;width:1080px;top:1250px;text-align:center;font:700 34px 'Inter Display';letter-spacing:14px;color:#e0241b">CRAFTED TOUGH</div>
+ <div class="a" id="edm" style="left:230px;width:620px;top:1320px;text-align:center;font:800 54px 'Inter Display';color:#fff;background:#e0241b;border-radius:70px;padding:22px 0">DM "NEWYEAR"</div>
+ <div class="a" id="esm" style="left:60px;width:960px;top:1452px;text-align:center;font:500 32px 'Inter Display';color:#3a3530">Name engraving · Logo embossing · Also on Amazon.in</div>
+</div>
+
+<div class="a" id="flash"></div>
+</div><script>
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-Math.pow(1-x,3),lerp=(a,b,x)=>a+(b-a)*x,eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const B=60/144;
+const P=[['p1',0,6*B],['p2',6*B,10*B],['p3',10*B,16*B],['p4',16*B,22*B],['p5',22*B,28*B],['p6',28*B,33*B],['p7',33*B,37*B],['p8',37*B,43*B],['p9',43*B,47*B],['p10',47*B,47*B+2.6]];
+const DUR=P[9][2];window.DUR=DUR;
+const TR=0.13;
+// events for audio
+const EV=[];const S=i=>P[i][1];
+for(let i=1;i<P.length;i++)EV.push({type:'whoosh',t:S(i)});
+EV.push({type:'impact',t:0.0},{type:'pop',t:2*B},{type:'impact',t:S(1)+B},{type:'riser',t:S(2)+1.5*B},{type:'slice',t:S(2)+4*B},
+ {type:'pop',t:S(3)},{type:'pop',t:S(3)+B},{type:'pop',t:S(3)+2*B},{type:'pop',t:S(3)+2.5*B},{type:'impact',t:S(3)+3*B});
+for(let k=0;k<12;k++)EV.push({type:'tick',t:S(4)+0.5*B+k*(3*B/12)});
+EV.push({type:'impact',t:S(4)+3.5*B},{type:'stamp',t:S(5)+2*B},{type:'firework',t:S(6)+0.3*B},{type:'firework',t:S(6)+1.4*B},{type:'firework',t:S(6)+2.4*B},
+ {type:'rev',t:S(7)+0.7*B},{type:'impact',t:S(7)+3.6*B},{type:'champagne',t:S(8)+B},{type:'impact',t:S(9)+0.15});
+window.EVENTS=EV;
+const FLASH=[S(2)+4*B,S(3)+3*B,S(5)+2*B,S(7)+3.6*B,S(8)+B];
+const SHAKE=[0,S(1)+B,S(2)+4*B,S(3)+3*B,S(4)+3.5*B,S(7)+3.6*B,S(8)+B];
+function pop(el,lt,at,from=1.25){const p=seg(lt,at,at+0.14);el.style.opacity=cl(p*2.5);el.style.transform=`translateY(${lerp(40,0,eo(p))}px) scale(${lerp(from,1,eo(p))})`}
+// fan
+const FAN=['m1-black','m2-brown','m3-burgundy','m4-black','m1-brown','m2-burgundy','m3-black','m4-brown','m1-burgundy','m2-black','m3-brown','m4-burgundy'];
+const fan=$('fan');const FE=FAN.map((f,k)=>{const im=document.createElement('img');im.className='a bag';im.src='cut/'+f+'.png';im.style.width='400px';im.style.left='340px';im.style.top='900px';fan.appendChild(im);return im});
+// gauge geometry
+const GA0=-120,GA1=120;function pt(a,r){const rad=(a-90)*Math.PI/180;return [400+r*Math.cos(rad),400+r*Math.sin(rad)]}
+function arc(a0,a1,r){const [x0,y0]=pt(a0,r),[x1,y1]=pt(a1,r);return `M${x0} ${y0} A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${x1} ${y1}`}
+$('gtrack').setAttribute('d',arc(GA0,GA1,330));
+{let g='';for(let k=0;k<=10;k++){const a=GA0+k*24;const [x0,y0]=pt(a,262),[x1,y1]=pt(a,236);g+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#0e0d0c" stroke-width="${k%5?5:9}"/>`}$('gticks').innerHTML=g}
+// particles (deterministic)
+function rnd(s){let x=Math.sin(s*999.13)*43758.5453;return x-Math.floor(x)}
+const BURSTS=[[0.3*B,300,760,'#f1c75b'],[1.4*B,800,640,'#ffffff'],[2.4*B,520,560,'#e0241b']];
+function drawFW(lt){const c=$('fw').getContext('2d');c.clearRect(0,0,1080,1920);
+ BURSTS.forEach(([t0,x,y,col],bi)=>{const d=lt-t0;if(d<0||d>1.6)return;
+  for(let k=0;k<90;k++){const ang=rnd(bi*100+k)*Math.PI*2,sp=380+rnd(bi*300+k)*420;
+   for(let tr=0;tr<6;tr++){const dd=Math.max(0,d-tr*0.025);const px=x+Math.cos(ang)*sp*eo(cl(dd/1.1))*1.0,py=y+Math.sin(ang)*sp*eo(cl(dd/1.1))+260*dd*dd;
+    const al=(1-cl(d/1.6))*(1-tr/6);c.fillStyle=tr==0?'#fffbe8':col;c.globalAlpha=al;c.beginPath();c.arc(px,py,tr==0?6:4,0,7);c.fill()}}});c.globalAlpha=1}
+function drawCF(lt){const c=$('cf').getContext('2d');c.clearRect(0,0,1080,1920);const d=lt-B;if(d<0)return;
+ const cols=['#f1c75b','#e0241b','#efebe3','#e8b64e'];
+ for(let k=0;k<170;k++){const ang=-Math.PI/2+(rnd(k)-.5)*2.2,sp=900+rnd(k+500)*1300;const x=540+Math.cos(ang)*sp*d,y=1500+Math.sin(ang)*sp*d+900*d*d;
+  c.save();c.translate(x,y);c.rotate(rnd(k+900)*6+d*(4+rnd(k)*8));c.fillStyle=cols[k%4];c.globalAlpha=cl(1.6-d*0.6);c.fillRect(-14,-7,28,14);c.restore()}}
+window.render=function(t){
+ let sh=0;for(const s0 of SHAKE)if(t>=s0&&t<s0+0.22)sh+=Math.sin((t-s0)*85)*16*(1-(t-s0)/0.22);
+ P.forEach(([id,s,e],i)=>{const el=$(id);let on=t>=s&&t<e+(i<P.length-1?TR:0);if(i==0&&t<s)on=false;
+  if(!on){el.style.display='none';return}el.style.display='block';
+  let x=0,bl=0;if(i>0&&t<s+TR){const p=seg(t,s,s+TR);x=1080*(1-eo(p));bl=26*(1-p)}
+  if(t>=e){const p=seg(t,e,e+TR);x=-1080*eo(p);bl=26*p}
+  el.style.transform=`translate(${x+sh}px,${sh*0.5}px)`;el.style.filter=bl>0.5?`blur(${bl}px)`:'';el.style.zIndex=t>=e?1:2;
+  const lt=t-s;LOC[id](lt,Math.max(0,lt))});
+ let f=0;for(const ft of FLASH)if(t>=ft&&t<ft+0.12)f=0.7*(1-seg(t,ft,ft+0.12));$('flash').style.opacity=f;
+};
+const LOC={
+ p1(lt){const p=seg(lt,0,0.18);$('p1big').style.transform=`scale(${lerp(1.06,1,eo(p))})`;$('p1big').style.transformOrigin='0 80%';
+  $('p1c').style.transform=`scale(${lerp(0.82,1,eo(seg(lt,0,0.35)))})`;
+  const q=seg(lt,2*B,2*B+0.32);const bag=$('p1bag');bag.style.opacity=q>0?1:0;bag.style.transform=`translateY(${lerp(-900,0,back(q))}px) rotate(${lerp(-14,-4,eo(q))+Math.sin(lt*3)*1.2}deg)`},
+ p2(lt){pop($('p2big'),lt,B,1.6);$('p2c').style.transform=`scale(${lerp(.7,1,eo(seg(lt,0,.3)))})`;
+  $('p2bag').style.transform=`rotate(${Math.sin(lt*22)*2.5*(lt<1?1:0.3)}deg) scale(${lerp(.9,1.04,seg(lt,0,1.6))})`},
+ p3(lt){pop($('p3big'),lt,0.4*B,1.3);$('p3c').style.transform=`scale(${lerp(.6,1,eo(seg(lt,0,.4)))})`;
+  const rise=eo(seg(lt,0.2,0.6));const cut=seg(lt,4*B,4*B+0.35);const ce=eo(cut);
+  const A=$('p3a'),Bb=$('p3b');A.style.clipPath='polygon(0 0,100% 0,100% 38%,0 66%)';Bb.style.clipPath='polygon(0 66%,100% 38%,100% 100%,0 100%)';
+  A.style.transform=`translate(${-70*ce}px,${lerp(400,0,rise)-60*ce}px) rotate(${-4*ce}deg)`;Bb.style.transform=`translate(${70*ce}px,${lerp(400,0,rise)+60*ce}px) rotate(${4*ce}deg)`;
+  A.style.opacity=Bb.style.opacity=rise;const L=$('p3line');const lp=seg(lt,4*B-0.08,4*B+0.1);L.style.opacity=lp>0&&lp<1?1:(cut>0?cl(1-cut*3):0);L.style.transform=`rotate(-8deg) scaleX(${eo(lp)})`},
+ p4(lt){[...$('p4big').children].filter(x=>x.tagName=='SPAN').forEach((w,k)=>pop(w,lt,[0,1,2,2.5][k]*B,1.4));
+  $('p4c').style.transform=`scale(${lerp(.5,1,eo(seg(lt,0,.35)))})`;
+  const q=seg(lt,3*B-0.3,3*B);const bag=$('p4bag');bag.style.opacity=q>0?1:0;bag.style.transform=`scale(${q<1?lerp(0.2,1.12,eo(q)):lerp(1.12,1,eo(seg(lt,3*B,3*B+0.2)))}) rotate(${lerp(-25,0,eo(q))}deg)`;
+  $('p4n').style.transform=`translateY(${lerp(500,0,eo(seg(lt,0.1,0.6)))}px)`},
+ p5(lt){[...$('p5big').children].filter(x=>x.tagName=='SPAN').forEach((w,k)=>pop(w,lt,[0,.5,1,1.5,2][k]*B,1.4));
+  FE.forEach((im,k)=>{const t0=0.5*B+k*(3*B/12);const q=eo(seg(lt,t0,t0+0.25));const ang=-24.75+k*4.5;
+   const spread=lt>3.5*B?eo(seg(lt,3.5*B,3.5*B+0.3)):0;
+   im.style.opacity=q>0?1:0;im.style.transformOrigin='50% 230%';im.style.transform=`translateY(${lerp(900,0,q)}px) rotate(${ang*(0.55+0.45*q)*(1+0.1*spread)}deg) scale(${1+0.05*spread})`})},
+ p6(lt){pop($('p6big'),lt,0.4*B,1.3);$('p6c').style.transform=`scale(${lerp(.6,1,eo(seg(lt,0,.35)))})`;
+  $('p6bag').style.transform=`scale(${lerp(.92,1.03,eo(seg(lt,0,2)))})`;
+  const st=seg(lt,2*B,2*B+0.15);const E=$('p6eng');E.style.opacity=st>0?1:0;E.style.transform=`scale(${lerp(1.6,1.03,eo(st))*lerp(1,1.03,seg(lt,2,2))})`;
+  const g=seg(lt,2*B+0.15,2*B+0.75);const G=$('p6glint');G.style.opacity=g>0&&g<1?1:0;G.style.transform=`translateX(${lerp(-900,900,g)}px)`},
+ p7(lt){pop($('p7big'),lt,0.3*B,1.3);pop($('p7s2'),lt,2*B,1.15);drawFW(lt);
+  const q=eo(seg(lt,1.5*B,1.5*B+0.4));const bag=$('p7bag');bag.style.opacity=q;bag.style.transform=`translateY(${lerp(400,0,q)}px)`},
+ p8(lt){[...$('p8big').children].filter(x=>x.tagName=='SPAN').forEach((w,k)=>pop(w,lt,[0.3,1][k]*B,1.4));
+  const MX=3.6*B;const g=eio(seg(lt,0.7*B,MX));const max=lt>=MX;
+  const a=lerp(GA0,GA1,g)+(max?Math.sin((lt-MX)*40)*3*Math.max(0,1-(lt-MX)*3):0);
+  $('gneedle').setAttribute('transform',`rotate(${a} 400 400)`);
+  $('gprog').setAttribute('d',g>0.002?arc(GA0,lerp(GA0,GA1,g),330):'');
+  $('gval').textContent=max?'MAX':Math.round(g*220);
+  const pg=$('p8');pg.className='pg '+(max?'red':'cream');const fg=max?'#fff':'#0e0d0c';
+  $('p8sm').style.color=$('p8big').style.color=$('p8tag').style.color=fg;$('gneedle').setAttribute('stroke',fg);$('ghub').setAttribute('fill',fg);$('gval').setAttribute('fill',fg);
+  $('gprog').setAttribute('stroke',max?'#fff':'#e0241b');$('gtrack').setAttribute('stroke',max?'rgba(255,255,255,.3)':'#d8d2c6');
+  $('gticks').querySelectorAll('line').forEach(l=>l.setAttribute('stroke',fg));
+  $('gauge').style.transform=`scale(${max?lerp(1.12,1,eo(seg(lt,MX,MX+0.25))):1})`},
+ p9(lt){[...$('p9big').children].filter(x=>x.tagName=='SPAN').forEach((w,k)=>pop(w,lt,[0,0.5,1][k]*B,1.4));drawCF(lt);
+  const q=eo(seg(lt,B,B+0.35));const bag=$('p9bag');bag.style.opacity=q;bag.style.transform=`translateY(${lerp(300,0,q)}px) scale(${lerp(.85,1,q)})`},
+ p10(lt){$('ec').style.transform=`scale(${lerp(.5,1,eo(seg(lt,0,.35)))})`;
+  const q=seg(lt,0.1,0.55);$('ebag').style.transform=`translateY(${lerp(-700,0,back(q))}px)`;$('ebag').style.opacity=q>0?1:0;
+  $('ebrand').style.opacity=seg(lt,.3,.55);$('etag').style.opacity=seg(lt,.45,.7);
+  const d=seg(lt,.6,.85);$('edm').style.opacity=d;$('edm').style.transform=`scale(${lerp(.6,1,back(d))})`;$('esm').style.opacity=seg(lt,.8,1.05)}
+};
+</script></body></html>
